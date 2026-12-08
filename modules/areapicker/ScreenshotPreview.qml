@@ -81,17 +81,34 @@ StyledWindow {
     }
 
     // Write a copy of the capture to the configured directory, leaving the original for the editor.
-    function saveToDesktop(isAuto = false): void {
-        if (!root.capturePath || saveProcess.running)
+    // Write a copy of the capture to the configured directory, leaving the original for the editor.
+    function saveToDesktop(isAuto = false, sourcePath = ""): void {
+        const src = sourcePath || root.capturePath;
+        if (!src)
             return;
 
-        root.autoSaving = isAuto;
-        // Hold off the timeout so the copy can't be cleared part way through.
-        if (!isAuto)
-            countdown.stop();
+        if (saveProcess.running) {
+            if (isAuto && !root.saveQueue.includes(src))
+                root.saveQueue = [...root.saveQueue, src];
+            return;
+        }
 
-        root.savePath = `${(GlobalConfig.paths.screenshotDir || Paths.desktop)}/Screenshot ${Qt.formatDateTime(new Date(), "yyyy-MM-dd HH.mm.ss")}.png`;
-        saveProcess.command = ["sh", "-c", "mkdir -p \"$1\" && cp -- \"$2\" \"$3\"", "sh", (GlobalConfig.paths.screenshotDir || Paths.desktop), root.capturePath, root.savePath];
+        root.autoSaving = isAuto;
+        root.activeSaveSource = src;
+        // Hold off the timeout so the copy can't be cleared part way through.
+        countdown.stop();
+
+        const targetDir = GlobalConfig.paths.screenshotDir || Paths.desktop;
+        const stamp = Qt.formatDateTime(new Date(), "yyyy-MM-dd HH.mm.ss");
+        if (stamp === root.lastSaveStamp) {
+            root.saveSeq += 1;
+        } else {
+            root.lastSaveStamp = stamp;
+            root.saveSeq = 0;
+        }
+        const suffix = root.saveSeq > 0 ? ` (${root.saveSeq})` : "";
+        root.savePath = `${targetDir}/Screenshot ${stamp}${suffix}.png`;
+        saveProcess.command = ["sh", "-c", 'mkdir -p "$1" && cp -- "$2" "$3"', "sh", targetDir, src, root.savePath];
         saveProcess.running = true;
     }
 
@@ -141,26 +158,37 @@ StyledWindow {
     Process {
         id: saveProcess
 
-        // The desktop directory is not guaranteed to exist, and the copy is left
+        // The target directory is not guaranteed to exist, and the copy is left
         // behind so the capture can still be sent to the editor afterwards.
         onExited: code => { // qmllint disable signal-handler-parameters
+            const finishedSource = root.activeSaveSource;
+            root.activeSaveSource = "";
+            if (finishedSource && finishedSource !== root.capturePath)
+                CUtils.deleteFile(Qt.resolvedUrl(finishedSource));
+
+            const wasAuto = root.autoSaving;
+            root.autoSaving = false;
+
             if (code !== 0) {
                 Toaster.toast(Tr.tr("Failed to save screenshot"), Paths.shortenHome(root.savePath), "error", Toast.Error);
-                countdown.restart();
+            } else {
+                Toaster.toast(Tr.tr("Screenshot saved"), Paths.shortenHome(root.savePath), "save", Toast.Success);
+            }
+
+            if (root.saveQueue.length > 0) {
+                const next = root.saveQueue[0];
+                root.saveQueue = root.saveQueue.slice(1);
+                root.saveToDesktop(true, next);
                 return;
             }
 
-            Toaster.toast(Tr.tr("Screenshot saved"), Paths.shortenHome(root.savePath), "save", Toast.Success);
-            const wasAuto = root.autoSaving;
-            root.autoSaving = false;
-            if (!wasAuto && GlobalConfig.general.screenshot.dismissOnSave)
+            if (code === 0 && !wasAuto && GlobalConfig.general.screenshot.dismissOnSave)
                 root.dismiss();
-            else if (!wasAuto)
+            else
                 countdown.restart();
         }
     }
 
-    // Grows the card out of the corner it sits in rather than popping it into place.
     ParallelAnimation {
         id: enterAnim
 
