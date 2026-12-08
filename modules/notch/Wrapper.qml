@@ -140,7 +140,7 @@ Item {
     // as long as it is held), so it is only held this way on mains power. On battery the pill's own placeholder
     // pattern covers the first moments, and the analyser starts when a pill with a visualiser actually appears.
     ServiceRef {
-        service: Config.notch.enabled && root.playing && (!PowerSaving.onBattery || GlobalConfig.general.battery.powerManagement.notchVisualiserOnBattery) && !PowerSaving.pauseVisualisers && PowerSaving.animations ? Audio.cava : null
+        service: root.Config.notch.enabled && root.playing && (!PowerSaving.onBattery || GlobalConfig.general.battery.powerManagement.notchVisualiserOnBattery) && !PowerSaving.pauseVisualisers && PowerSaving.animations ? Audio.cava : null
     }
 
     // Whether the pill's visualiser is allowed to run: the brief pill after a track change always, the standing

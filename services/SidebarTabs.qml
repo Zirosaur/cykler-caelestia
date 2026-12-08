@@ -11,13 +11,13 @@ Singleton {
 
     readonly property var keys: {
         const tabs = ["notifications"];
-        if (Config.sidebar.music ?? true)
+        if (GlobalConfig.sidebar.music ?? true)
             tabs.push("music");
-        if (Config.sidebar.todo ?? true)
+        if (GlobalConfig.sidebar.todo ?? true)
             tabs.push("todo");
-        if (Config.sidebar.notes ?? true)
+        if (GlobalConfig.sidebar.notes ?? true)
             tabs.push("notes");
-        if (Config.sidebar.aiChat ?? false)
+        if (GlobalConfig.sidebar.aiChat ?? false)
             tabs.push("aiChat");
         return tabs;
     }
