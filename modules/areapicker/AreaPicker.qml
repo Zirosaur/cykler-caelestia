@@ -24,6 +24,15 @@ Scope {
             preview.capture(path, screen);
         }
 
+        function captureFull(): void {
+            if (fullProc.running)
+                return;
+            preview.dismiss();
+            fullProc.tmpPath = `/tmp/caelestia-picker-${Quickshell.processId}-${Date.now()}.png`;
+            fullProc.command = ["sh", "-c", 'grim "$1" && wl-copy --type image/png < "$1"', "sh", fullProc.tmpPath];
+            fullProc.running = true;
+        }
+
         function openPicker(freeze: bool): void {
             // Clear any preview still up so it can't end up inside the next capture.
             preview.dismiss();
@@ -91,6 +100,10 @@ Scope {
             root.openPicker(true);
         }
 
+        function openFull(): void {
+            root.captureFull();
+        }
+
         target: "picker"
     }
 
@@ -124,6 +137,25 @@ Scope {
         name: "screenshotFreezeClip"
         description: "Open screenshot tool (freeze mode, clipboard)"
         onPressed: root.openPicker(true)
+    }
+
+    Process {
+        id: fullProc
+
+        property string tmpPath
+
+        onExited: code => { // qmllint disable signal-handler-parameters
+            if (code === 0)
+                preview.capture(fullProc.tmpPath, Quickshell.screens[0]);
+        }
+    }
+
+    // qmllint disable unresolved-type
+    CustomShortcut {
+        // qmllint enable unresolved-type
+        name: "screenshotFull"
+        description: "Capture full screen directly"
+        onPressed: root.captureFull()
     }
 
     ScreenshotPreview {

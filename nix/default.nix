@@ -11,6 +11,7 @@
   networkmanager,
   lm_sensors,
   wl-clipboard,
+  grim,
   hyprpicker,
   hyprsunset,
   libqalculate,
@@ -48,6 +49,7 @@
       networkmanager
       lm_sensors
       wl-clipboard
+      grim
       hyprpicker
       hyprsunset
       libqalculate
