@@ -1776,20 +1776,6 @@ QtObject {
             page: "services",
             path: [],
             title: Tr.tr("Services"),
-            section: Tr.tr("Display"),
-            label: Tr.tr("Night light")
-        },
-        {
-            page: "services",
-            path: [],
-            title: Tr.tr("Services"),
-            section: Tr.tr("Display"),
-            label: Tr.tr("Temperature")
-        },
-        {
-            page: "services",
-            path: [],
-            title: Tr.tr("Services"),
             section: Tr.tr("Polling"),
             label: Tr.tr("Media refresh"),
             subtext: Tr.tr("How often the media position updates (ms)")
@@ -1817,14 +1803,6 @@ QtObject {
             section: Tr.tr("Media & lyrics"),
             label: Tr.tr("Lyrics backend"),
             subtext: Tr.tr("Source used to fetch synced lyrics")
-        },
-        {
-            page: "services",
-            path: [],
-            title: Tr.tr("Services"),
-            section: Tr.tr("Media & lyrics"),
-            label: Tr.tr("Spicy Lyrics key"),
-            keywords: "spicy lyrics word by word karaoke syllable timed key"
         },
         {
             page: "services",
@@ -1884,6 +1862,33 @@ QtObject {
             title: Tr.tr("Services"),
             section: Tr.tr("Service tuning"),
             label: Tr.tr("GPU")
+        },
+        {
+            page: "services",
+            path: [],
+            title: Tr.tr("Services"),
+            section: Tr.tr("Screenshots"),
+            label: Tr.tr("Screenshot directory"),
+            subtext: Tr.tr("Folder where captured screenshots are saved"),
+            keywords: "screenshot directory folder save path"
+        },
+        {
+            page: "services",
+            path: [],
+            title: Tr.tr("Services"),
+            section: Tr.tr("Screenshots"),
+            label: Tr.tr("Auto-save screenshots"),
+            subtext: Tr.tr("Automatically save captures to disk when captured"),
+            keywords: "auto save screenshot preview"
+        },
+        {
+            page: "services",
+            path: [],
+            title: Tr.tr("Services"),
+            section: Tr.tr("Screenshots"),
+            label: Tr.tr("Dismiss preview on save"),
+            subtext: Tr.tr("Close the screenshot preview overlay after saving"),
+            keywords: "dismiss screenshot preview after saving"
         },
         {
             page: "services",

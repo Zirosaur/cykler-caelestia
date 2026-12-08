@@ -34,6 +34,8 @@ StyledWindow {
     property string savePath
     // Fraction of the timeout still left, shown as a draining bar under the capture.
     property real remaining: 1
+    // Whether the active save operation was triggered automatically on capture.
+    property bool autoSaving: false
 
     function capture(path: string, target: ShellScreen): void {
         // Clear any capture still being previewed before taking over.
@@ -45,6 +47,9 @@ StyledWindow {
         root.visible = true;
         countdown.restart();
         enterAnim.restart();
+
+        if (GlobalConfig.general.screenshot.autoSave)
+            root.saveToDesktop(true);
     }
 
     // Put the preview away and clear the capture's temporary file.
@@ -75,16 +80,18 @@ StyledWindow {
         });
     }
 
-    // Write a copy of the capture to the desktop, leaving the original for the editor.
-    function saveToDesktop(): void {
+    // Write a copy of the capture to the configured directory, leaving the original for the editor.
+    function saveToDesktop(isAuto = false): void {
         if (!root.capturePath || saveProcess.running)
             return;
 
+        root.autoSaving = isAuto;
         // Hold off the timeout so the copy can't be cleared part way through.
-        countdown.stop();
+        if (!isAuto)
+            countdown.stop();
 
-        root.savePath = `${Paths.desktop}/Screenshot ${Qt.formatDateTime(new Date(), "yyyy-MM-dd HH.mm.ss")}.png`;
-        saveProcess.command = ["sh", "-c", "mkdir -p \"$1\" && cp -- \"$2\" \"$3\"", "sh", Paths.desktop, root.capturePath, root.savePath];
+        root.savePath = `${(GlobalConfig.paths.screenshotDir || Paths.desktop)}/Screenshot ${Qt.formatDateTime(new Date(), "yyyy-MM-dd HH.mm.ss")}.png`;
+        saveProcess.command = ["sh", "-c", "mkdir -p \"$1\" && cp -- \"$2\" \"$3\"", "sh", (GlobalConfig.paths.screenshotDir || Paths.desktop), root.capturePath, root.savePath];
         saveProcess.running = true;
     }
 
@@ -144,7 +151,12 @@ StyledWindow {
             }
 
             Toaster.toast(Tr.tr("Screenshot saved"), Paths.shortenHome(root.savePath), "save", Toast.Success);
-            root.dismiss();
+            const wasAuto = root.autoSaving;
+            root.autoSaving = false;
+            if (!wasAuto && GlobalConfig.general.screenshot.dismissOnSave)
+                root.dismiss();
+            else if (!wasAuto)
+                countdown.restart();
         }
     }
 

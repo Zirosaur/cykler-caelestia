@@ -6,6 +6,7 @@ import Caelestia.I18n
 import Caelestia.Services
 import qs.components.controls
 import qs.services
+import qs.utils
 import qs.modules.nexus.common
 
 PageBase {
@@ -81,32 +82,6 @@ PageBase {
             onClicked: root.nState.openSubPage(1)
         }
 
-        // NOTE(fork): the screen's colour temperature, through hyprsunset. Off unless the daemon is
-        // installed, which the subtext says rather than the toggle silently doing nothing
-        SectionHeader {
-            text: Tr.tr("Display")
-        }
-
-        ToggleRow {
-            first: true
-            text: Tr.tr("Night light")
-            subtext: HyprSunset.available ? Tr.tr("Warm the screen's colour temperature") : Tr.tr("Needs hyprsunset installed")
-            checked: HyprSunset.active
-            onToggled: HyprSunset.setEnabled(checked)
-        }
-
-        SliderRow {
-            last: true
-            icon: "routine"
-            label: Tr.tr("Temperature")
-            valueLabel: `${HyprSunset.temperature}K`
-            value: HyprSunset.temperature
-            from: HyprSunset.minTemperature
-            to: HyprSunset.maxTemperature
-            stepSize: HyprSunset.step
-            onMoved: v => HyprSunset.setTemperature(Math.round(v / HyprSunset.step) * HyprSunset.step)
-        }
-
         // Polling
         SectionHeader {
             text: Tr.tr("Polling")
@@ -158,38 +133,6 @@ PageBase {
             menuItems: root.lyricsItems
             active: root.lyricsItems[Lyrics.preferredBackend] ?? root.lyricsItems[0]
             onSelected: item => Lyrics.preferredBackend = root.lyricsItems.indexOf(item)
-        }
-
-        // NOTE(fork): word-by-word timing from Spicy Lyrics, for Spotify tracks. Tried before the
-        // source above whenever there is a key; a track it hasn't timed word by word falls back to
-        // that source as usual. The key is kept in a file of its own (~/.config/caelestia/
-        // spicylyrics.key), not in the config, and is never shown back here
-        TextFieldRow {
-            // SEARCH: spicy lyrics word by word karaoke syllable timed key
-            label: Tr.tr("Spicy Lyrics key")
-            subtext: {
-                switch (Lyrics.spicyStatus) {
-                case "noKey":
-                    return Tr.tr("Add a key for word-by-word lyrics on Spotify tracks");
-                case "untried":
-                    return Tr.tr("Key saved. Used with the next Spotify track that plays");
-                case "working":
-                    return Tr.tr("Working: Spotify tracks are timed word by word where Spicy Lyrics has them");
-                case "refused":
-                    return Tr.tr("Key refused: %1").arg(Lyrics.spicyMessage || Tr.tr("get the current key from your Spicy Lyrics dashboard"));
-                case "unreachable":
-                    return Tr.tr("Couldn't reach Spicy Lyrics; using the source above for now");
-                }
-                return "";
-            }
-            placeholderText: Lyrics.spicyStatus === "noKey" ? Tr.tr("Paste your key") : Tr.tr("Paste a new key to replace it")
-            Component.onCompleted: field.echoMode = TextInput.Password
-            onEditingFinished: v => {
-                if (v.trim() !== "") {
-                    Lyrics.setSpicyKey(v);
-                    field.text = "";
-                }
-            }
         }
 
         SelectRow {
@@ -276,6 +219,44 @@ PageBase {
             menuItems: root.gpuItems
             active: root.gpuItems[GlobalConfig.services.gpuType]
             onSelected: item => GlobalConfig.services.gpuType = root.gpuItems.indexOf(item)
+        }
+
+        // Screenshots
+        SectionHeader {
+            text: Tr.tr("Screenshots")
+        }
+
+        TextFieldRow {
+            first: true
+            // SEARCH: screenshot directory folder save path
+            label: Tr.tr("Screenshot directory")
+            subtext: Tr.tr("Folder where captured screenshots are saved")
+            value: Paths.shortenHome(GlobalConfig.paths.screenshotDir)
+            placeholderText: Paths.shortenHome(Paths.desktop)
+            onEditingFinished: value => {
+                const trimmed = value.trim();
+                if (trimmed)
+                    GlobalConfig.paths.screenshotDir = Paths.absolutePath(trimmed);
+                else
+                    GlobalConfig.paths.resetOption("screenshotDir");
+            }
+        }
+
+        ToggleRow {
+            // SEARCH: auto save screenshot preview
+            text: Tr.tr("Auto-save screenshots")
+            subtext: Tr.tr("Automatically save captures to disk when captured")
+            checked: GlobalConfig.general.screenshot.autoSave
+            onToggled: GlobalConfig.general.screenshot.autoSave = checked
+        }
+
+        ToggleRow {
+            last: true
+            // SEARCH: dismiss screenshot preview after saving
+            text: Tr.tr("Dismiss preview on save")
+            subtext: Tr.tr("Close the screenshot preview overlay after saving")
+            checked: GlobalConfig.general.screenshot.dismissOnSave
+            onToggled: GlobalConfig.general.screenshot.dismissOnSave = checked
         }
 
         // Discord rich presence
