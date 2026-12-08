@@ -36,6 +36,14 @@ StyledWindow {
     property real remaining: 1
     // Whether the active save operation was triggered automatically on capture.
     property bool autoSaving: false
+    // Pending captures queued while saveProcess is busy.
+    property var saveQueue: []
+    // Temporary capture file currently being copied by saveProcess.
+    property string activeSaveSource: ""
+    // Sequence counter to keep burst captures within the same second unique.
+    property int saveSeq: 0
+    // Last timestamp string used for saving.
+    property string lastSaveStamp: ""
 
     function capture(path: string, target: ShellScreen): void {
         // Clear any capture still being previewed before taking over.
@@ -88,8 +96,10 @@ StyledWindow {
             return;
 
         if (saveProcess.running) {
-            if (isAuto && !root.saveQueue.includes(src))
+            if (isAuto && !root.saveQueue.includes(src)) {
                 root.saveQueue = [...root.saveQueue, src];
+                countdown.stop();
+            }
             return;
         }
 
