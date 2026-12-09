@@ -17,7 +17,7 @@ import qs.utils
 Singleton {
     id: root
 
-    property string repo: "cykler01/rootweb.cykler"
+    property string repo: ""
 
     // Newest first: [{ id, number, title, branch, event, workflow, status, conclusion, url,
     // createdAt: Date, startedAt: Date, updatedAt: Date }]
@@ -71,7 +71,7 @@ Singleton {
     }
 
     function refresh(): void {
-        if (!listProc.running) {
+        if (!root.repo || listProc.running) {
             listProc.command = ["gh", "run", "list", "-R", root.repo, "-L", "8", "--json", "databaseId,number,status,conclusion,displayTitle,headBranch,event,workflowName,createdAt,startedAt,updatedAt,url"];
             listProc.running = true;
         }
