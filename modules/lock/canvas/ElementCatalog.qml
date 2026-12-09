@@ -642,7 +642,7 @@ Singleton {
         },
         {
             id: "equalizer",
-            name: Tr.tr("Floor equalizer"),
+            name: Tr.tr("Visualizer"),
             icon: "graphic_eq",
             group: "info",
             sized: true,
