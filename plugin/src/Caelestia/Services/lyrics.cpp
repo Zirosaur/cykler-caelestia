@@ -1390,6 +1390,7 @@ QVector<LyricLine> Lyrics::parseSpicy(const QJsonObject& body) {
             .time = part.value(u"StartTime"_s).toDouble(words.first().start),
             .text = text.trimmed(),
             .words = words,
+            .background = {},
         });
     }
 
@@ -1452,7 +1453,7 @@ QVector<LyricLine> Lyrics::parseLrc(const QString& text) {
 
         for (const auto& m : matches) {
             const qreal t = m.captured(1).toInt() * 60.0 + m.captured(2).toDouble();
-            result.append(LyricLine{ .time = t, .text = lyric, .words = {} });
+            result.append(LyricLine{ .time = t, .text = lyric, .words = {}, .background = {} });
         }
     }
 
