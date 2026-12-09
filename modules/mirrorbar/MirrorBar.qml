@@ -115,7 +115,7 @@ Variants {
 
         // Centred over the window, sitting on its top edge when there is room above it, and just
         // inside that edge when the window is against the top of the screen
-        readonly property real gap: Tokens.padding.small
+        readonly property real gap: contentItem.Tokens.padding.small
         readonly property real barX: win.heldX >= 0 ? win.heldX : Math.round(Math.max(0, win.clientX + (win.clientW - win.width) / 2))
         readonly property real barY: win.heldY >= 0 ? win.heldY : Math.round(Math.max(0, win.clientY - win.height - win.gap >= 0 ? win.clientY - win.height - win.gap : win.clientY + win.gap))
 
@@ -223,8 +223,8 @@ Variants {
         name: "mirror-bar"
 
         visible: win.deviceId !== "" && win.client !== null && Scrcpy.isRunning(win.deviceId) && win.onActiveWorkspace
-        implicitWidth: row.implicitWidth + Tokens.padding.medium * 2
-        implicitHeight: row.implicitHeight + Tokens.padding.extraSmall * 2
+        implicitWidth: row.implicitWidth + contentItem.Tokens.padding.medium * 2
+        implicitHeight: row.implicitHeight + contentItem.Tokens.padding.extraSmall * 2
         margins.left: win.barX
         margins.top: win.barY
         anchors.top: true
