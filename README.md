@@ -1,18 +1,18 @@
-<h1 align=center>cykler-caelestia</h1>
+<h1 align=center>ziro-caelestia</h1>
 
 <div align=center>
 
-A personal fork of [caelestia-dots/shell](https://github.com/caelestia-dots/shell) with the features we wanted on top of it.
+A personal fork of [cykler01/cykler-caelestia](https://github.com) and [caelestia-dots/shell](https://github.com) tailored for Arch Linux + Hyprland.
 
 https://github.com/user-attachments/assets/83bc3015-1b8b-4b44-988c-f8a59c1dafeb
 
 **[▶ Watch the full showcase](https://cykler.dev/projects/caelestia)**
 
-![GitHub last commit](https://img.shields.io/github/last-commit/cykler01/cykler-caelestia?style=flat-square&labelColor=101418&color=9ccbfb)
+![GitHub last commit](https://img.shields.io/github/last-commit/Zirosaur/ziro-caelestia?style=flat-square&labelColor=101418&color=9ccbfb)
 ![GitHub release](https://img.shields.io/github/v/release/cykler01/cykler-caelestia?style=flat-square&labelColor=101418&color=9ccbfb)
-![GitHub issues](https://img.shields.io/github/issues/cykler01/cykler-caelestia?style=flat-square&labelColor=101418&color=9ccbfb)
-![GitHub repo size](https://img.shields.io/github/repo-size/cykler01/cykler-caelestia?style=flat-square&labelColor=101418&color=9ccbfb)
-![GitHub license](https://img.shields.io/github/license/cykler01/cykler-caelestia?style=flat-square&labelColor=101418&color=9ccbfb)
+![GitHub issues](https://img.shields.io/github/issues/Zirosaur/ziro-caelestia?style=flat-square&labelColor=101418&color=9ccbfb)
+![GitHub repo size](https://img.shields.io/github/repo-size/Zirosaur/ziro-caelestia?style=flat-square&labelColor=101418&color=9ccbfb)
+![GitHub license](https://img.shields.io/github/license/Zirosaur/ziro-caelestia?style=flat-square&labelColor=101418&color=9ccbfb)
 [![Discord](https://img.shields.io/discord/1226845772159651880?style=flat-square&labelColor=101418&color=9ccbfb&logo=discord&logoColor=white&label=discord)](https://discord.gg/vYSmgeASsm)
 
 </div>
@@ -20,7 +20,7 @@ https://github.com/user-attachments/assets/83bc3015-1b8b-4b44-988c-f8a59c1dafeb
 > [!WARNING]
 > **Optimised for our systems first.** The fork is built and tested around our own setups, but
 > it should work on most other systems. If you run into an error, please open an
-> [issue](https://github.com/cykler01/cykler-caelestia/issues).
+> [issue](https://github.com/Zirosaur/ziro-caelestia/issues).
 
 <details open>
 <summary><h2>Showcase</h2></summary>
@@ -82,7 +82,7 @@ are grouped by area below; the smaller additions are listed after them.
 | Feature | What it does | Where | Demo |
 |---|---|---|---|
 | **Image editor** | Replaces `swappy`: draw, add text, shapes and arrows, blur, crop, and paste and cut out images | After a screenshot | [▶](https://cykler.dev/caelestia/demos/image-editor) |
-| **Screenshot preview** | Captures go to the clipboard with a thumbnail you can click to edit or save | After a screenshot | [▶](https://cykler.dev/caelestia/demos/screenshot) |
+| **Screenshot preview** | Captures go to the clipboard with an interactive preview thumbnail, queued auto-save, and custom save directory options | After a screenshot, *Nexus → Services → Screenshots* | [▶](https://cykler.dev/caelestia/demos/screenshot) |
 | **OCR & Google Lens** | Copy the text from a screen region, or look it up in Google Lens | Launcher `>ocr` / `>lens` | [▶](https://cykler.dev/caelestia/demos/launcher-ocr-lens) |
 
 ### Audio & media
@@ -93,7 +93,7 @@ are grouped by area below; the smaller additions are listed after them.
 | **Per-app volume** | Set each app's volume on its own | *Dashboard → Media*, *Nexus → Audio* | [▶](https://cykler.dev/caelestia/demos/per-app-volume) |
 | **Play on several devices** | Play through several outputs at once, like speakers and a headset | *Nexus → Audio*, bar audio popout | [▶](https://cykler.dev/caelestia/demos/multiple-outputs) |
 | **System-wide equalizer** | A ten-band equalizer with presets for everything you hear | *Nexus → Plugins* | [▶](https://cykler.dev/caelestia/demos/equalizer) |
-| **Floor & ceiling visualiser** | A spectrum along the bottom or top of the screen, with styles, colours and response curves | *Nexus → Panels* | [▶](https://cykler.dev/caelestia/demos/floor-visualiser) |
+| **Visualizer** | A spectrum along the bottom or top of the screen, with styles, colours and response curves | *Nexus → Panels → Visualizer* | [▶](https://cykler.dev/caelestia/demos/floor-visualiser) |
 
 ### Notifications
 
@@ -187,15 +187,15 @@ loads KDE Connect and starts its daemon with it.
 > remove it first - this fork provides the same package and they conflict.
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/cykler01/cykler-caelestia/main/bootstrap.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Zirosaur/ziro-caelestia/main/bootstrap.sh | bash
 ```
 
-That clones the repo into `./cykler-caelestia` and hands off to `install.sh`, which installs the
-dependencies and then builds and installs the shell. Pass flags through after `--`, e.g. `curl -fsSL https://raw.githubusercontent.com/cykler01/cykler-caelestia/main/bootstrap.sh | bash -s -- -y`. Or do the same two steps by hand:
+That clones the repo into `./ziro-caelestia` and hands off to `install.sh`, which installs the
+dependencies and then builds and installs the shell. Pass flags through after `--`, e.g. `curl -fsSL https://raw.githubusercontent.com/Zirosaur/ziro-caelestia/main/bootstrap.sh | bash -s -- -y`. Or do the same two steps by hand:
 
 ```sh
-git clone https://github.com/cykler01/cykler-caelestia.git
-cd cykler-caelestia
+git clone https://github.com/Zirosaur/ziro-caelestia.git
+cd ziro-caelestia
 ./install.sh
 ```
 
@@ -216,7 +216,7 @@ those builds. If libcava ever stops loading, `./install-deps.sh --rebuild-libcav
 Nix users can try the upstream flake that this fork keeps (although we haven't tested it ourselves):
 
 ```sh
-nix run github:cykler01/cykler-caelestia#with-cli
+nix run github:Zirosaur/ziro-caelestia#with-cli
 ```
 
 ### Keeping up to date
