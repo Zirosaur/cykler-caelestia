@@ -1,8 +1,4 @@
 {
-  "components/ScreenState.qml": {
-    "missing-section-separator": 1,
-    "section-order": 5
-  },
   "components/controls/ButtonBase.qml": {
     "missing-section-separator": 5,
     "section-order": 6
@@ -27,9 +23,6 @@
   "installer/Theme.qml": {
     "section-order": 1
   },
-  "modules/areapicker/ScreenshotEditor.qml": {
-    "section-order": 1
-  },
   "modules/background/AddWidgetSheet.qml": {
     "section-order": 1
   },
@@ -40,16 +33,8 @@
   "modules/background/DeskDashTray.qml": {
     "section-order": 1
   },
-  "modules/background/DeskEditor.qml": {
-    "missing-section-separator": 23,
-    "section-order": 55
-  },
   "modules/background/DeskPanel.qml": {
     "section-order": 5
-  },
-  "modules/background/DesktopLyrics.qml": {
-    "missing-section-separator": 1,
-    "section-order": 3
   },
   "modules/background/DesktopWidgets.qml": {
     "missing-section-separator": 18,
@@ -115,24 +100,8 @@
   "modules/bar/popouts/ClipWrapper.qml": {
     "section-order": 7
   },
-  "modules/dashboard/DashGrid.qml": {
-    "missing-section-separator": 9,
-    "section-order": 15
-  },
   "modules/dashboard/Media.qml": {
     "section-order": 3
-  },
-  "modules/dashboard/dash/Media.qml": {
-    "missing-section-separator": 7,
-    "section-order": 8
-  },
-  "modules/dashboard/dash/Resources.qml": {
-    "missing-section-separator": 6,
-    "section-order": 7
-  },
-  "modules/dashboard/dash/SmallWeather.qml": {
-    "missing-section-separator": 1,
-    "section-order": 2
   },
   "modules/dashboard/media/CoverVisualiser.qml": {
     "section-order": 5
@@ -145,10 +114,6 @@
   },
   "modules/dashboard/media/LyricGlide.qml": {
     "section-order": 1
-  },
-  "modules/dashboard/media/LyricLine.qml": {
-    "missing-section-separator": 6,
-    "section-order": 10
   },
   "modules/dashboard/media/LyricSyllable.qml": {
     "missing-section-separator": 1,
@@ -248,9 +213,6 @@
     "missing-section-separator": 5,
     "section-order": 22
   },
-  "modules/notch/Wrapper.qml": {
-    "section-order": 19
-  },
   "modules/notifpopout/Content.qml": {
     "section-order": 2
   },
@@ -268,10 +230,6 @@
   },
   "modules/sidebar/Notif.qml": {
     "section-order": 1
-  },
-  "modules/todopopout/Content.qml": {
-    "missing-section-separator": 15,
-    "section-order": 29
   },
   "modules/utilities/Content.qml": {
     "missing-section-separator": 1,
@@ -374,8 +332,8 @@
     "section-order": 1
   },
   "services/WidgetData.qml": {
-    "missing-section-separator": 10,
-    "section-order": 41
+    "missing-section-separator": 11,
+    "section-order": 42
   },
   "utils/Demo.qml": {
     "missing-section-separator": 5,
