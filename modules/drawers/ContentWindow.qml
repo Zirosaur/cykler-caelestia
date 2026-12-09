@@ -317,28 +317,42 @@ StyledWindow {
             id: downloadBg
 
             bubble: panels.notch.downloadBubble
-            excludeCorners: [notchBg, recordingBg]
+            excludeCorners: [notchBg, recordingBg, shelfBg]
         }
 
         BubbleBg {
             id: recordingBg
 
             bubble: panels.notch.recordingBubble
-            excludeCorners: [notchBg, downloadBg]
+            excludeCorners: [notchBg, downloadBg, shelfBg]
+        }
+
+        BubbleBg {
+            id: shelfBg
+
+            bubble: panels.notch.shelfBubble
+            excludeCorners: [notchBg, downloadBg, recordingBg]
         }
 
         BubbleBg {
             id: timerBg
 
             bubble: panels.notch.timerBubble
-            excludeCorners: [notchBg, stopwatchBg]
+            excludeCorners: [notchBg, stopwatchBg, buildBg]
         }
 
         BubbleBg {
             id: stopwatchBg
 
             bubble: panels.notch.stopwatchBubble
-            excludeCorners: [notchBg, timerBg]
+            excludeCorners: [notchBg, timerBg, buildBg]
+        }
+
+        BubbleBg {
+            id: buildBg
+
+            bubble: panels.notch.buildBubble
+            excludeCorners: [notchBg, timerBg, stopwatchBg]
         }
 
         PanelBg {
