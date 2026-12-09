@@ -211,7 +211,7 @@ if [[ $DISTRO == fedora ]]; then
     echo
     if confirm "Enable the COPRs and install these?"; then
         # dnf5 has copr built in, dnf4 needs the plugin; this name works on both
-        sudo dnf install -y 'dnf-command(copr)'
+        sudo dnf install -y 'dnf-command(copr)' || sudo dnf install -y dnf5-plugins
         for c in "${COPRS[@]}"; do
             sudo dnf copr enable -y "$c"
         done
