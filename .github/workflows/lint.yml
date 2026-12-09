@@ -17,8 +17,14 @@ jobs:
   changed-files:
     name: conventions & translations (changed files)
     runs-on: ubuntu-slim
+    outputs:
+      owner: ${{ steps.owner.outputs.owner }}
 
     steps:
+      - name: Lowercase repository owner for GHCR
+        id: owner
+        run: echo "owner=${GITHUB_REPOSITORY_OWNER,,}" >> "$GITHUB_OUTPUT"
+
       - name: Checkout source
         uses: actions/checkout@v7
         with:
@@ -99,9 +105,10 @@ jobs:
 
   qml-syntax:
     name: QML syntax (qmllint)
+    needs: changed-files
     runs-on: ubuntu-latest
     container:
-      image: ghcr.io/${{ github.repository_owner }}/shell-arch-env:latest
+      image: ghcr.io/${{ needs.changed-files.outputs.owner }}/shell-arch-env:latest
 
     steps:
       - name: Checkout source
@@ -157,9 +164,10 @@ jobs:
 
   translations:
     name: Translation catalogs (msgfmt)
+    needs: changed-files
     runs-on: ubuntu-latest
     container:
-      image: ghcr.io/${{ github.repository_owner }}/shell-arch-env:latest
+      image: ghcr.io/${{ needs.changed-files.outputs.owner }}/shell-arch-env:latest
 
     steps:
       - name: Checkout source

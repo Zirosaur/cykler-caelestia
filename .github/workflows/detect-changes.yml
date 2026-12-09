@@ -16,6 +16,8 @@ on:
         value: ${{ jobs.changes.outputs.format-cpp }}
       format-qml:
         value: ${{ jobs.changes.outputs.format-qml }}
+      owner:
+        value: ${{ jobs.changes.outputs.owner }}
 
 jobs:
   changes:
@@ -41,6 +43,7 @@ jobs:
            || steps.format-filter.outputs.format-workflow == 'true'
            || steps.format-filter.outputs.changes-workflow == 'true'
            || steps.format-filter.outputs.verification-action == 'true' }}
+      owner: ${{ steps.owner.outputs.owner }}
       format-qml: >-
         ${{ github.event_name == 'push'
            || steps.format-filter.outputs.source-qml == 'true'
@@ -48,6 +51,10 @@ jobs:
            || steps.format-filter.outputs.changes-workflow == 'true'
            || steps.format-filter.outputs.verification-action == 'true' }}
     steps:
+      - name: Lowercase repository owner for GHCR
+        id: owner
+        run: echo "owner=${GITHUB_REPOSITORY_OWNER,,}" >> "$GITHUB_OUTPUT"
+
       - name: Validate filter group
         env:
           FILTER_GROUP: ${{ inputs.filter-group }}
